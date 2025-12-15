@@ -18,7 +18,6 @@ class AssignmentDetail extends Component
     public $file;
 
     public function mount($id) {
-        // LOAD ASSIGNMENT
         $this->assignment = Assignment::findOrFail($id);
     }
 

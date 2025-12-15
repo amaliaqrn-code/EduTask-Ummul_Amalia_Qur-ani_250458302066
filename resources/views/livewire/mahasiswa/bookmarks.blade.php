@@ -1,70 +1,63 @@
-<div class="container mt-4">
-
-    <h3 class="mb-4">📌 Bookmark Saya</h3>
+<div class="bookmark-container">
+    <h3 class="bookmark-title">📌 Bookmark Saya</h3>
 
     @if($bookmarks->isEmpty())
-        <div class="alert alert-info text-center">
-            Anda belum memiliki bookmark apa pun.
+        <div class="bookmark-empty">
+            ℹ️ Anda belum memiliki bookmark apa pun. Mulai simpan materi, tugas, atau forum favorit Anda!
         </div>
-    @endif
+    @else
+        @foreach($bookmarks as $bm)
+            <div class="bookmark-card">
+                <div class="bookmark-content">
+                    <span class="bookmark-badge">{{ class_basename($bm->bookmarkable_type) }}</span>
 
-    @foreach($bookmarks as $bm)
-        <div class="card mb-3 shadow-sm">
-
-            <div class="card-body d-flex justify-content-between align-items-start">
-
-                {{-- KIRI: Info --}}
-                <div class="grow">
-                    {{-- Jenis --}}
-                    <span class="badge bg-info mb-2">
-                        {{ class_basename($bm->bookmarkable_type) }}
-                    </span>
-
-                    {{-- Judul / nama konten --}}
-                    <div class="fw-bold fs-5">
-                        @if($bm->bookmarkable_type === 'App\\Models\\Assignment')
-                            <a href="{{ route('mahasiswa.assignments.show', $bm->bookmarkable->id) }}" class="text-decoration-none">
-                                {{ $bm->bookmarkable->title }}
-                            </a>
-                        @endif
-
-                        @if($bm->bookmarkable_type === 'App\\Models\\Material')
-                            <a href="{{ route('mahasiswa.materials.show', $bm->bookmarkable->id) }}" class="text-decoration-none">
-                                {{ $bm->bookmarkable->title }}
-                            </a>
-                        @endif
-
-                        @if($bm->bookmarkable_type === 'App\\Models\\Course')
-                            <a href="{{ route('mahasiswa.courses.show', $bm->bookmarkable->id) }}" class="text-decoration-none">
-                                {{ $bm->bookmarkable->name }}
-                            </a>
+                    <div class="bookmark-title-text">
+                        @if($bm->bookmarkable)
+                            @php
+                                switch($bm->bookmarkable_type){
+                                    case 'App\\Models\\Assignment':
+                                        $link = route('mahasiswa.assignments.show', $bm->bookmarkable->id);
+                                        $title = $bm->bookmarkable->title;
+                                        break;
+                                    case 'App\\Models\\Material':
+                                        $link = route('mahasiswa.materials.show', $bm->bookmarkable->id);
+                                        $title = $bm->bookmarkable->title;
+                                        break;
+                                    case 'App\\Models\\Course':
+                                        $link = route('mahasiswa.courses.show', $bm->bookmarkable->id);
+                                        $title = $bm->bookmarkable->name;
+                                        break;
+                                    case 'App\\Models\\Forum':
+                                        $link = route('mahasiswa.forum.detail', [
+                                            'course' => $bm->bookmarkable->course_id,
+                                            'thread' => $bm->bookmarkable->id
+                                        ]);
+                                        $title = $bm->bookmarkable->title;
+                                        break;
+                                    default:
+                                        $link = '#';
+                                        $title = 'Konten';
+                                }
+                            @endphp
+                            <a href="{{ $link }}">{{ $title }}</a>
+                        @else
+                            <span class="text-muted">Konten sudah dihapus</span>
                         @endif
                     </div>
 
-                    {{-- Tanggal --}}
-                    <small class="text-muted">
-                        Dibookmark: {{ $bm->created_at->diffForHumans() }}
+                    <small class="bookmark-time">
+                        📅 Dibookmark {{ $bm->created_at->diffForHumans() }}
                     </small>
                 </div>
 
-                {{-- KANAN: Tombol Unbookmark --}}
-                <div>
-                    <button class="btn btn-outline-primary btn-sm"
-                            wire:click="toggleBookmark({{ $bm->bookmarkable_id }})"
+                <div class="bookmark-action">
+                    <button class="bookmark-btn"
+                            wire:click="toggleBookmark({{ $bm->bookmarkable_id }}, '{{ addslashes($bm->bookmarkable_type) }}')"
                             title="Hapus Bookmark">
-
-                        @if(isset($bookmarked[$bm->bookmarkable_id]) && $bookmarked[$bm->bookmarkable_id])
-                            ★
-                        @else
-                            ☆
-                        @endif
-
+                        {{ isset($bookmarked[$bm->bookmarkable_id]) && $bookmarked[$bm->bookmarkable_id] ? '★' : '☆' }}
                     </button>
                 </div>
-
             </div>
-
-        </div>
-    @endforeach
-
+        @endforeach
+    @endif
 </div>

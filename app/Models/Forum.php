@@ -9,7 +9,6 @@ class Forum extends Model
     protected $fillable = [
         'user_id',
         'course_id',
-        'parent_id',
         'content',
     ];
 
@@ -28,12 +27,8 @@ class Forum extends Model
     public function bookmarks() {
         return $this->morphMany(\App\Models\Bookmark::class, 'bookmarkable');
     }
-
-    public function parent() {
-        return $this->belongsTo(Forum::class, 'parent_id');
-    }
-
-    public function replies() {
-        return $this->hasMany(Forum::class, 'parent_id');
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
     }
 }

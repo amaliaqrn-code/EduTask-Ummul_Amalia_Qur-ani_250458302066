@@ -3,10 +3,10 @@
 namespace App\Providers;
 
 use App\Models\Notification;
-use Filament\Schemas\Components\Livewire;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,5 +32,9 @@ class AppServiceProvider extends ServiceProvider
             $view->with('unreadNotifications', $count);
         }
     });
-}
+
+    if (app()->environment('local')) {
+            URL::forceScheme('http');
+        }
+    }
 }

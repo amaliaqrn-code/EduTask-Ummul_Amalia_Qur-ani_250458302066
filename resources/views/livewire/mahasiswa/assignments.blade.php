@@ -3,19 +3,16 @@
         <h3 class="text-white mb-3">Tugas Saya</h3>
     </div>
 
-    {{-- FILTER DI LUAR GRID --}}
+    {{-- FILTER --}}
     <div class="dashboard-card-title mb-4">
         <div class="mb-3">
-            <label class="text-white fw-bold mb-1">Urutkan Deadline</label>
-            <select wire:model="sortDeadline" class="form-select">
-                <option value="asc">Terdekat ke Terjauh</option>
-                <option value="desc">Terjauh ke Terdekat</option>
-                <option value="today">Deadline Hari Ini</option>
-                <option value="week">Deadline Minggu Ini</option>
-                <option value="month">Deadline Bulan Ini</option>
-            </select>
+            <label class="text-white fw-bold mb-1">Filter Deadline (Pilih Tanggal)</label>
+            <input type="date" wire:model.live="filterDate" class="form-control">
         </div>
     </div>
+    @if($assignments->isEmpty())
+        <p class="text-white text-center mt-4">Tidak ada tugas untuk tanggal ini.</p>
+    @endif
 
     {{-- GRID CARD --}}
     <div class="row">

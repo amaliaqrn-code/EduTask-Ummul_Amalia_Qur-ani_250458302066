@@ -1,4 +1,3 @@
-{{-- Forum Index - Halaman Daftar Postingan --}}
 <div class="forum-container text-white">
 
     {{-- Header --}}
@@ -16,7 +15,7 @@
         </a>
     </div>
 
-    {{-- Thread List - HANYA POSTINGAN, TANPA BALASAN --}}
+    {{-- Thread List --}}
     @forelse ($threads as $t)
         <div class="thread-card">
 
@@ -36,13 +35,15 @@
                 <span class="thread-time">{{ $t->created_at->diffForHumans() }}</span>
                 <span class="thread-divider">•</span>
                 <span class="reply-count">
-                    <i class="bi bi-chat-dots"></i> {{ $t->replies->count() }} Balasan
+                    <i class="bi bi-chat-dots"></i>
+                        {{ $t->comments->count() }} Komentar •
+                        {{ $t->comments->sum(fn($c) => $c->replies->count()) }} Balasan
                 </span>
             </div>
 
             {{-- Thread Content Preview --}}
             <p class="thread-content-preview">
-                {{ Str::limit($t->content, 150) }}
+                {!! Str::limit($t->content, 150) !!}
             </p>
 
             {{-- Thread Actions --}}
@@ -69,11 +70,11 @@
                     @endif
                 </button>
 
-                {{-- DETAIL - Klik untuk lihat balasan --}}
+                {{-- DETAIL --}}
                 <a href="{{ route('mahasiswa.forum.detail', [$course->id, $t->id]) }}"
                    class="thread-action-btn detail">
                     <i class="bi bi-arrow-right-circle"></i>
-                    Lihat Detail & Balas
+                    Lihat Detail
                 </a>
             </div>
         </div>

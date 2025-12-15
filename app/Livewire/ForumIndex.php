@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Livewire;
 
 use Livewire\Component;
@@ -11,7 +12,6 @@ use Livewire\Attributes\Layout;
 class ForumIndex extends Component
 {
     public $course;
-
     public $liked = [];
     public $bookmarked = [];
 
@@ -20,19 +20,19 @@ class ForumIndex extends Component
         $this->course = $course;
 
         $this->liked = Forum::where('course_id', $course->id)
-            ->whereHas('likes', fn($q) => $q->where('user_id', Auth::id()))
+            ->whereHas('likes', fn ($q) => $q->where('user_id', Auth::id()))
             ->pluck('id')
             ->toArray();
 
         $this->bookmarked = Forum::where('course_id', $course->id)
-            ->whereHas('bookmarks', fn($q) => $q->where('user_id', Auth::id()))
+            ->whereHas('bookmarks', fn ($q) => $q->where('user_id', Auth::id()))
             ->pluck('id')
             ->toArray();
     }
 
     public function toggleLike($id)
     {
-        $forum = Forum::find($id);
+        $forum = Forum::findOrFail($id);
 
         $exist = $forum->likes()->where('user_id', Auth::id())->first();
 
@@ -47,7 +47,7 @@ class ForumIndex extends Component
 
     public function toggleBookmark($id)
     {
-        $forum = Forum::find($id);
+        $forum = Forum::findOrFail($id);
 
         $exist = $forum->bookmarks()->where('user_id', Auth::id())->first();
 
@@ -62,7 +62,12 @@ class ForumIndex extends Component
 
     public function render()
     {
-        $threads = Forum::where('course_id', $this->course->id)
+        $threads = Forum::with([
+                'user',
+                'comments.replies',
+                'likes',
+            ])
+            ->where('course_id', $this->course->id)
             ->latest()
             ->get();
 

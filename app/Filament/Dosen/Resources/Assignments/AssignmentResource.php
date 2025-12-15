@@ -50,8 +50,7 @@ class AssignmentResource extends Resource
         ];
     }
 
-        public static function getEloquentQuery(): Builder
-    {
+        public static function getEloquentQuery(): Builder {
         return parent::getEloquentQuery()
             ->where('dosen_id', Auth::user()->dosen->id);
     }

@@ -35,7 +35,8 @@ class MahasiswasTable
                 TextColumn::make('total_points')
                     ->label('Total Points')
                     ->numeric()
-                    ->sortable(),
+                    ->sortable()
+                    ->getStateUsing(fn($record) => $record->total_points),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

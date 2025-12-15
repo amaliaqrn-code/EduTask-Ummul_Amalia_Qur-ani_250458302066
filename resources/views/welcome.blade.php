@@ -19,18 +19,38 @@
                         EduTask memudahkan mahasiswa dan dosen dalam pengumpulan tugas, pemberian nilai,
                         serta diskusi. Semuanya terintegrasi dalam satu platform kampus.
                     </p>
-                    @guest
-                        <a href="{{ route('login') }}" class="btn btn-hero">Login</a>
-                    @endguest
-                    @auth
-                        @if(auth()->user()->role === 'mahasiswa')
-                            <a class="btn btn-hero" href="{{ route('mahasiswa.dashboard') }}">
-                                <i class="bi bi-clipboard-check me-1"></i> Dashboard
-                            </a>
-                        @endif
-                    @endauth
-                </div>
+                    @php
+                        if(auth()->check()) {
+                            $user = auth()->user();
 
+                            $heroUrl = match ($user->role) {
+                                'mahasiswa' => route('mahasiswa.dashboard'),
+                                'admin'     => url('/admin'),
+                                'dosen'     => url('/dosen'),
+                                default     => route('home'),
+                            };
+
+                            $heroLabel = match ($user->role) {
+                                'mahasiswa' => 'Portal Mahasiswa',
+                                'admin'     => 'Dashboard',
+                                'dosen'     => 'Beranda',
+                                default     => 'Beranda',
+                            };
+                        }
+                    @endphp
+
+                    @guest
+                        <a href="{{ route('login') }}" class="btn btn-hero">
+                            Login
+                        </a>
+                    @endguest
+
+                    @auth
+                        <a href="{{ $heroUrl }}" class="btn btn-hero">
+                            <i class="bi bi-arrow-right-circle me-1"></i>
+                            {{ $heroLabel }}
+                        </a>
+                    @endauth
             </div>
         </div>
     </section>

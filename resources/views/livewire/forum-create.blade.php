@@ -1,5 +1,4 @@
 <div class="create-post-container text-white">
-
     {{-- Back Button --}}
     <div class="mb-4">
         <a href="{{ route('mahasiswa.forum.index', $course->id) }}"
@@ -10,7 +9,6 @@
 
     {{-- Create Post Form --}}
     <div class="create-post-card">
-
         <h2>
             <i class="bi bi-pencil-square"></i>
             Buat Postingan Baru
@@ -18,34 +16,15 @@
         <p class="text-muted mb-4">{{ $course->name }} - {{ $course->code }}</p>
 
         <form wire:submit.prevent="submit">
-
-            {{-- Title Input --}}
-            <div class="mb-4">
-                <label class="form-label">
-                    <i class="bi bi-card-heading"></i> Judul Postingan
-                </label>
-                <input
-                    type="text"
-                    wire:model="title"
-                    class="form-control"
-                    placeholder="Masukkan judul diskusi yang menarik...">
-                @error('title')
-                    <small class="text-danger d-block mt-2">
-                        <i class="bi bi-exclamation-circle"></i> {{ $message }}
-                    </small>
-                @enderror
-            </div>
-
-            {{-- Content Textarea --}}
+            {{-- Content - pakai TRIX --}}
             <div class="mb-4">
                 <label class="form-label">
                     <i class="bi bi-chat-left-text"></i> Isi Postingan
                 </label>
-                <textarea
-                    wire:model="content"
-                    class="form-control"
-                    rows="8"
-                    placeholder="Tulis pertanyaan, ide, atau topik diskusi kamu di sini..."></textarea>
+                <input type="hidden" id="content" wire:model.defer="content" name="content">
+                <div wire:ignore>
+                    <trix-editor input="content"></trix-editor>
+                </div>
                 @error('content')
                     <small class="text-danger d-block mt-2">
                         <i class="bi bi-exclamation-circle"></i> {{ $message }}
@@ -63,9 +42,16 @@
                     <i class="bi bi-x-circle"></i> Batal
                 </a>
             </div>
-
         </form>
-
     </div>
-
 </div>
+
+@push('scripts')
+<script>
+document.addEventListener("trix-change", function (event) {
+    const value = event.target.value;
+    Livewire.find(event.target.closest('[wire\\:id]').getAttribute('wire:id'))
+        .set('content', value);
+});
+</script>
+@endpush

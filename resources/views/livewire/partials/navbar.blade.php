@@ -1,92 +1,114 @@
-<nav class="navbar navbar-expand-lg shadow-sm">
-    <div class="container">
+<nav class="navbar navbar-expand-lg shadow-sm mahasiswa-navbar">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
 
-        <a class="navbar-brand nav-brand text-white" href="{{ route('home') }}">
-            <h1>EduTask</h1>
-        </a>
+        <div class="d-flex align-items-center gap-2">
+            @auth
+            @if(auth()->user()->role === 'mahasiswa')
+                <button class="btn text-white d-md-none" onclick="toggleSidebar()">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+            @endif
+            @endauth
 
-        {{-- Toggler --}}
-        <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            {{-- BRAND --}}
+            <a class="navbar-brand nav-brand text-white mb-0" href="{{ route('home') }}">
+                <h1 class="mb-0 fs-4">EduTask</h1>
+            </a>
+        </div>
+
+        {{-- GUEST MENU --}}
+        @guest
+        <button class="navbar-toggler nav-toggle" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-
-            {{-- LEFT MENU --}}
-            @guest
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto align-items-center">
                 <li class="nav-item">
-                    <a href="{{ route('home') }}#beranda" class="nav-link text-white">Beranda</a>
+                    <a class="nav-link text-white" href="{{ route('home') }}#beranda">Beranda</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ route('home') }}#fitur" class="nav-link text-white">Fitur</a>
+                    <a class="nav-link text-white" href="{{ route('home') }}#fitur">Fitur</a>
                 </li>
-            </ul>
-            @endguest
 
-            {{-- RIGHT MENU --}}
-            <ul class="navbar-nav ms-auto">
-
-                @guest
-                <li class="nav-menu">
-                    <a href="{{ route('login') }}" class="btn btn-login">Login</a>
-                </li>
-                @else
-                {{-- hanya untuk mahasiswa --}}
-                @if(auth()->user()->role === 'mahasiswa')
-                <li class="nav-menu">
-                    <a href="{{ route('mahasiswa.notifications') }}" class="nav-link position-relative text-white">
-                        <i class="bi bi-bell fs-4"></i>
-                        @php
-                            $unreadNotifications = \App\Models\Notification::where('user_id', auth()->id())
-                                                    ->where('is_read', 0)
-                                                    ->count();
-                        @endphp
-                        @if($unreadNotifications > 0)
-                            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">
-                                {{ $unreadNotifications }}
-                            </span>
-                        @endif
+                {{-- LOGIN --}}
+                <li class="nav-item ms-md-3">
+                    <a class="btn btn-login" href="{{ route('login') }}">
+                        Login
                     </a>
                 </li>
-                @endif
-
-                {{-- Profile Dropdown --}}
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle d-flex align-items-center"
-                       href="{{ route('mahasiswa.dashboard') }}" id="navbarDropdown" role="button"
-                       data-bs-toggle="dropdown">
-                        @php
-                            $photo = 'https://ui-avatars.com/api/?name=' . urlencode(auth()->user()->name);
-                        @endphp
-                        <img src="{{ $photo }}" class="rounded-circle me-2" width="36" height="36">
-                    </a>
-
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                        @if(auth()->user()->role === 'mahasiswa')
-                        <li>
-                            <a class="dropdown-item" href="{{ route('mahasiswa.dashboard') }}">
-                                Dashboard
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="{{ route('mahasiswa.profile.edit') }}">
-                                Lengkapi Profil
-                            </a>
-                        </li>
-                        <li><hr class="dropdown-divider"></li>
-                        @endif
-
-                        <li>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button class="dropdown-item text-light">Logout</button>
-                            </form>
-                        </li>
-                    </ul>
-                </li>
-                @endguest
             </ul>
         </div>
+        @endguest
+
+        {{-- AUTH RIGHT --}}
+        @auth
+        @php
+            $user = auth()->user();
+            $photo = $user->photo
+                ?? 'https://ui-avatars.com/api/?name=' . urlencode($user->name);
+
+            $dashboardUrl = match ($user->role) {
+                'mahasiswa' => route('mahasiswa.dashboard'),
+                'admin' => url('/admin'),
+                'dosen' => url('/dosen'),
+                default => route('home'),
+            };
+
+            $dashboardLabel = match ($user->role) {
+                'mahasiswa' => 'Portal Mahasiswa',
+                'dosen'     => 'Beranda',
+                'admin'     => 'Dashboard',
+                default     => 'Beranda',
+            };
+
+            $unreadNotifications = $user->role === 'mahasiswa'
+                ? \App\Models\Notification::where('user_id', $user->id)
+                    ->where('is_read', 0)->count()
+                : 0;
+        @endphp
+
+        <div class="d-flex align-items-center gap-3">
+
+            {{-- NOTIFICATION --}}
+            @if($user->role === 'mahasiswa')
+                <a href="{{ route('mahasiswa.notifications') }}"
+                   class="nav-link position-relative text-white p-0">
+                    <i class="bi bi-bell fs-4"></i>
+
+                    @if($unreadNotifications > 0)
+                        <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">
+                            {{ $unreadNotifications }}
+                        </span>
+                    @endif
+                </a>
+            @endif
+
+            {{-- AVATAR --}}
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle p-0"
+                   href="#"
+                   data-bs-toggle="dropdown">
+                    <img src="{{ $photo }}" class="rounded-circle" width="36" height="36">
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end mt-2">
+                    <li>
+                        <a class="dropdown-item" href="{{ $dashboardUrl }}">
+                            {{ $dashboardLabel }}
+                        </a>
+                    </li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="dropdown-item text-danger">Logout</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        @endauth
     </div>
 </nav>

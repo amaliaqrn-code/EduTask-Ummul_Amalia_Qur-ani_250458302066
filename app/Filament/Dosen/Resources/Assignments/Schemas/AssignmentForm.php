@@ -18,10 +18,13 @@ class AssignmentForm
             ->components([
                 Select::make('course_id')
                     ->label('Mata Kuliah')
-                    ->options(function () {
-                            return \App\Models\Course::pluck('name', 'id');
-                        })
-                    ->required(),
+                    ->required()
+                    ->relationship(
+                        name: 'course',
+                        titleAttribute: 'name',
+                        modifyQueryUsing: fn ($query) =>
+                            $query->where('dosen_id', Auth::user()->dosen->id)
+                    ),
                 TextInput::make('title')
                     ->label('Judul Tugas')
                     ->required(),

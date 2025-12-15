@@ -25,7 +25,7 @@ class CourseForm
                     ->columnSpanFull(),
                 Hidden::make('dosen_id')
                     ->default(function () {
-                        return Auth::user()->dosen->id; // ambil ID dosen dari tabel dosens
+                        return Auth::user()->dosen->id;
                     }),
         ]);
     }

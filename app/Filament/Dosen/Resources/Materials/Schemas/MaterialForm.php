@@ -15,10 +15,15 @@ class MaterialForm
     {
         return $schema
             ->components([
-                Select::make('course_id')
+               Select::make('course_id')
                     ->label('Mata Kuliah')
-                    ->relationship('course', 'name')
-                    ->required(),
+                    ->required()
+                    ->relationship(
+                        name: 'course',
+                        titleAttribute: 'name',
+                        modifyQueryUsing: fn ($query) =>
+                            $query->where('dosen_id', Auth::user()->dosen->id)
+                    ),
                 TextInput::make('title')
                     ->label('Judul Materi')
                     ->required(),
@@ -34,11 +39,13 @@ class MaterialForm
                         'application/msword',
                         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
                     ])
+                    ->openable()
+                    ->downloadable()
                     ->required(),
-                    
+
                 Hidden::make('dosen_id')
                     ->default(function () {
-                        return Auth::user()->dosen->id; // ambil ID dosen dari tabel dosens
+                        return Auth::user()->dosen->id;
                     }),
             ]);
     }

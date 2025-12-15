@@ -23,26 +23,24 @@ class Bookmarks extends Component
         ]);
     }
 
-    public function toggleBookmark($assignmentId) {
-        $userId = Auth::id();
-        $type = \App\Models\Assignment::class;
-
+    public function toggleBookmark($bookmarkableId, $type) {
+        // $type harus full namespace
         $bookmark = Bookmark::where([
-            'user_id' => $userId,
-            'bookmarkable_id' => $assignmentId,
+            'user_id' => Auth::id(),
+            'bookmarkable_id' => $bookmarkableId,
             'bookmarkable_type' => $type,
         ])->first();
 
         if ($bookmark) {
             $bookmark->delete();
-            $this->bookmarked[$assignmentId] = false;
+            $this->bookmarked[$bookmarkableId] = false;
         } else {
             Bookmark::create([
-                'user_id' => $userId,
-                'bookmarkable_id' => $assignmentId,
+                'user_id' => Auth::id(),
+                'bookmarkable_id' => $bookmarkableId,
                 'bookmarkable_type' => $type,
             ]);
-            $this->bookmarked[$assignmentId] = true;
+            $this->bookmarked[$bookmarkableId] = true;
         }
-}
+    }
 }

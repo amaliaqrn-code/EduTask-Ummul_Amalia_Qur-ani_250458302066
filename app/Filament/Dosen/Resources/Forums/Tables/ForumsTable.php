@@ -23,9 +23,9 @@ class ForumsTable
                 TextColumn::make('user.name')
                     ->label('Nama')
                     ->sortable(),
-                TextColumn::make('parent_id')
-                    ->numeric()
-                    ->sortable(),
+                // TextColumn::make('content')
+                //     ->label('content')
+                //     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

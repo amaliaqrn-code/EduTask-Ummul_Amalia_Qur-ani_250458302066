@@ -5,6 +5,7 @@ namespace App\Filament\Dosen\Resources\Courses;
 use App\Filament\Dosen\Resources\CourseResource\Pages\EditCourse;
 use App\Filament\Dosen\Resources\Courses\Pages\CreateCourse;
 use App\Filament\Dosen\Resources\Courses\Pages\ListCourses;
+use App\Filament\Dosen\Resources\Courses\RelationManagers\MahasiswasRelationManager;
 use App\Filament\Dosen\Resources\Courses\Schemas\CourseForm;
 use App\Filament\Dosen\Resources\Courses\Tables\CoursesTable;
 use App\Models\Course;
@@ -38,7 +39,7 @@ class CourseResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            MahasiswasRelationManager::class,
         ];
     }
 

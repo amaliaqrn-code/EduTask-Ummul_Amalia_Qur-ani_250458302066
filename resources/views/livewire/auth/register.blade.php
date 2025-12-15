@@ -4,66 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EduTask — Register</title>
-
-    <!-- Bootstrap CSS -->
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('scss/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @livewireStyles
+
 </head>
 
 <body class="register-page">
 
-    <section class="register-container">
-        <h2 class="text-center">Daftar Akun Baru</h2>
-        <p class="text-center text-light">Buat akun untuk mulai mengelola tugas kamu.</p>
+<section class="register-container">
+    <h2 class="text-center">Daftar Akun Baru</h2>
+    <p class="text-center text-light">Buat akun untuk mulai mengelola tugas kamu.</p>
 
-        <form action="{{ route('register.submit') }}" method="POST">
-            @csrf
-
-            <div class="row">
-                <div class="col-6">
-                    <div class="mb-3">
-                        <label class="form-label text-light">Nama Lengkap</label>
-                        <input type="text" name="name" class="form-control register-input"
-                               placeholder="Masukkan Nama" required value="{{ old('name') }}">
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label text-light">Email</label>
-                        <input type="email" name="email" class="form-control register-input"
-                               placeholder="Masukkan Email" required value="{{ old('email') }}">
-                    </div>
+    <form wire:submit.prevent="register">
+        <div class="row">
+            <div class="col-6">
+                <div class="mb-3">
+                    <label class="form-label text-light">Nama Lengkap</label>
+                    <input type="text"
+                           wire:model.defer="name"
+                           class="form-control register-input"
+                           placeholder="Masukkan Nama">
+                    @error('name') <small class="text-danger">{{ $message }}</small> @enderror
                 </div>
 
-                <div class="col-6">
-                    <div class="mb-3">
-                        <label class="form-label text-light">Password</label>
-                        <input type="password" name="password"
-                               class="form-control register-input" placeholder="Masukkan Password" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label text-light">Konfirmasi Password</label>
-                        <input type="password" name="password_confirmation"
-                               class="form-control register-input" placeholder="Ulangi Password" required>
-                    </div>
+                <div class="mb-3">
+                    <label class="form-label text-light">Email</label>
+                    <input type="email"
+                           wire:model.defer="email"
+                           class="form-control register-input"
+                           placeholder="Masukkan Email">
+                    @error('email') <small class="text-danger">{{ $message }}</small> @enderror
                 </div>
             </div>
 
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    {{ $errors->first() }}
+            <div class="col-6">
+                <div class="mb-3">
+                    <label class="form-label text-light">Password</label>
+                    <input type="password"
+                           wire:model.defer="password"
+                           class="form-control register-input"
+                           placeholder="Masukkan Password">
+                    @error('password') <small class="text-danger">{{ $message }}</small> @enderror
                 </div>
-            @endif
 
-            <button type="submit" class="btn btn-register-submit w-100 mt-3">
-                Daftar <i class="bi bi-person-plus-fill ms-1"></i>
-            </button>
+                <div class="mb-3">
+                    <label class="form-label text-light">Konfirmasi Password</label>
+                    <input type="password"
+                           wire:model.defer="password_confirmation"
+                           class="form-control register-input"
+                           placeholder="Ulangi Password">
+                </div>
+            </div>
+        </div>
 
-            <p class="text-center mt-4 text-light">
-                Sudah punya akun? <a href="{{ route('login') }}" class="text-light"><b>Login</b></a>
-            </p>
-        </form>
-    </section>
+        <button type="submit" class="btn btn-register-submit w-100 mt-3">
+            Daftar <i class="bi bi-person-plus-fill ms-1"></i>
+        </button>
 
+        <p class="text-center mt-4 text-light">
+            Sudah punya akun?
+            <a href="{{ route('login') }}" class="text-light"><b>Login</b></a>
+        </p>
+    </form>
+</section>
+
+@livewireScripts
 </body>
 </html>

@@ -1,6 +1,8 @@
 /*
+   ========================================
    BASE & GLOBAL STYLES
-    */
+   ========================================
+*/
 
 body {
   font-family: "Poppins", sans-serif;
@@ -10,8 +12,12 @@ body {
   padding: 0;
 }
 
+/*
+   ========================================
+   NAVBAR STYLES
+   ========================================
+*/
 
-/* Navbar Style */
 nav.navbar {
     background-color: #2A1445 !important;
     padding: 10px 0;
@@ -24,7 +30,6 @@ nav.navbar {
     justify-content: space-between;
 }
 
-/* Brand */
 .navbar-brand h1 {
     color: white;
     font-size: 25px;
@@ -33,7 +38,6 @@ nav.navbar {
     margin-right: 650px;
 }
 
-/* Nav Links */
 .navbar-nav .nav-link {
     color: white !important;
     font-size: 20px;
@@ -45,7 +49,6 @@ nav.navbar {
     color: #9d79ff !important;
 }
 
-/* Login Button */
 .btn-login {
     padding: 8px 20px;
     background: #5A2EA6;
@@ -62,7 +65,6 @@ nav.navbar {
     transform: scale(1.05);
 }
 
-/* Nav Toggle (Hamburger) */
 .nav-toggle {
     border: none;
     outline: none;
@@ -72,7 +74,6 @@ nav.navbar {
     filter: invert(1);
 }
 
-/* Dropdown Menu */
 .dropdown-menu-end {
     background-color: #2b1d42 !important;
     border: 1px solid #4d3574;
@@ -99,12 +100,14 @@ nav.navbar {
 }
 
 .dropdown-item {
-    color: #ff9bb7 !important;
+    color: #da2e5f !important;
 }
 
 /*
-   HERO SECTION
-    */
+   ========================================
+   HERO SECTION (WELCOME PAGE)
+   ========================================
+*/
 
 .hero {
   background: linear-gradient(180deg, #2A1445 0%, #3A1A70 100%);
@@ -112,6 +115,7 @@ nav.navbar {
   display: flex;
   align-items: center;
   color: white;
+  padding: 60px 0;
 }
 
 .hero .container {
@@ -120,8 +124,7 @@ nav.navbar {
 
 .hero .container .card {
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  --webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.06);
   padding: 20px;
   border-radius: 12px;
@@ -139,7 +142,7 @@ nav.navbar {
   border-radius: 10px;
 }
 
-.hero .container h2 {
+.hero h2 {
   font-size: 48px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -160,6 +163,7 @@ nav.navbar {
   text-decoration: none;
   font-weight: 600;
   transition: 0.3s;
+  display: inline-block;
 }
 
 .hero .container .btn-hero:hover {
@@ -168,8 +172,10 @@ nav.navbar {
 }
 
 /*
-   FITUR SECTION
-    */
+   ========================================
+   FITUR SECTION (WELCOME PAGE)
+   ========================================
+*/
 
 .fitur {
   padding: 80px 0;
@@ -186,6 +192,7 @@ nav.navbar {
   font-weight: 800;
   color: white;
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+  margin-bottom: 10px;
 }
 
 .fitur .fitur-subtitle {
@@ -227,23 +234,34 @@ nav.navbar {
 .fitur .fitur-grid .fitur-card h3 {
   color: white;
   margin-bottom: 10px;
+  font-size: 20px;
 }
 
 .fitur .fitur-grid .fitur-card p {
   color: #F6F2FC;
   opacity: 0.9;
+  font-size: 15px;
+  margin-bottom: 0;
 }
 
 /*
+   ========================================
    FOOTER
-    */
+   ========================================
+*/
 
 .footer {
-  padding: 20px 0;
+  padding: 40px 0 20px;
   text-align: center;
   background: linear-gradient(180deg, #542593 0%, #3A1A70 60%, #2A1445 100%);
   color: #D8C7F5;
   font-size: 18px;
+}
+
+.footer h5 {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 15px;
 }
 
 .footer span {
@@ -252,91 +270,12 @@ nav.navbar {
 }
 
 /*
-   LOGIN PAGE
-    */
+   ========================================
+   LOGIN & REGISTER PAGE STYLES
+   ========================================
+*/
 
-.login-page {
-  background-image: url(https://i.pinimg.com/736x/14/4d/75/144d756d814f189bb5147c37b1d80e4c.jpg);
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.login-page .hero {
-  display: none !important;
-}
-
-.login-page .login-container {
-  max-width: 430px;
-  margin: 120px auto 60px;
-  padding: 35px;
-  background: rgba(14, 13, 13, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-}
-
-.login-page .login-container h2 {
-  color: white;
-  font-weight: 800;
-  margin-bottom: 10px;
-}
-
-.login-page .login-container p {
-  margin-bottom: 16px;
-  color: #BFA6FF;
-  font-weight: 700;
-}
-
-.login-page .login-input {
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: white;
-  padding: 12px;
-  border-radius: 8px;
-  transition: 0.3s;
-}
-
-.login-page .login-input:focus {
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 0 12px rgba(191, 166, 255, 0.25);
-  color: white;
-  border-color: #BFA6FF;
-  outline: none;
-}
-
-.login-page .login-input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.login-page .btn-login-submit {
-  padding: 12px 0;
-  background: #5A2EA6;
-  border-radius: 8px;
-  color: white;
-  font-weight: 600;
-  border: none;
-  transition: 0.3s;
-  width: 100%;
-}
-
-.login-page .btn-login-submit:hover {
-  background: #49258d;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(90, 46, 166, 0.4);
-}
-
-/*
-   REGISTER PAGE
-    */
-
+.login-page,
 .register-page {
   background-image: url(https://i.pinimg.com/736x/14/4d/75/144d756d814f189bb5147c37b1d80e4c.jpg);
   background-repeat: no-repeat;
@@ -347,46 +286,58 @@ nav.navbar {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 20px;
 }
 
+.login-page .hero,
 .register-page .hero {
   display: none !important;
 }
 
-.register-page .register-container {
-  max-width: 800px;
+.login-container,
+.register-container {
+  max-width: 430px;
+  width: 100%;
   margin: 120px auto 60px;
   padding: 35px;
   background: rgba(14, 13, 13, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  --webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
-.register-page .register-container h2 {
-  margin-bottom: 4px;
-  color: white;
-  font-weight: 900;
+.register-container {
+  max-width: 800px;
 }
 
-.register-page .register-container p {
+.login-container h2,
+.register-container h2 {
   color: white;
-  font-weight: 700;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.login-container p,
+.register-container p {
   margin-bottom: 20px;
+  color: #BFA6FF;
+  font-weight: 700;
 }
 
-.register-page .register-input {
+.login-input,
+.register-input {
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: white;
   padding: 12px;
   border-radius: 8px;
   transition: 0.3s;
+  width: 100%;
 }
 
-.register-page .register-input:focus {
+.login-input:focus,
+.register-input:focus {
   background: rgba(255, 255, 255, 0.18);
   box-shadow: 0 0 12px rgba(191, 166, 255, 0.25);
   color: white;
@@ -394,11 +345,13 @@ nav.navbar {
   outline: none;
 }
 
-.register-page .register-input::placeholder {
+.login-input::placeholder,
+.register-input::placeholder {
   color: rgba(255, 255, 255, 0.6);
 }
 
-.register-page .btn-register-submit {
+.btn-login-submit,
+.btn-register-submit {
   padding: 12px 0;
   background: #5A2EA6;
   border-radius: 8px;
@@ -407,40 +360,78 @@ nav.navbar {
   border: none;
   transition: 0.3s;
   width: 100%;
+  margin-top: 10px;
 }
 
-.register-page .btn-register-submit:hover {
+.btn-login-submit:hover {
+  background: #49258d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(90, 46, 166, 0.4);
+}
+
+.btn-register-submit:hover {
   background: #5b29b1;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(90, 46, 166, 0.4);
 }
 
 /*
-   DASHBOARD MAHASISWA LAYOUT
-    */
+   ========================================
+   MAHASISWA DASHBOARD LAYOUT
+   ========================================
+*/
 
-/* Wrapper */
 .mahasiswa-layout {
   background: linear-gradient(180deg, #2A1445 0%, #3A1A70 100%);
   min-height: 100vh;
+  padding: 0;
+  margin: 0;
+}
+
+.mahasiswa-layout .row {
+  margin: 0;
+  width: 100%;
 }
 
 /*
-   SIDEBAR
-    */
+   ========================================
+   SIDEBAR STYLES
+   ========================================
+*/
 
 .mahasiswa-sidebar {
   background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  --webkit-backdrop-filter: blur(12px);
   border-right: 1px solid rgba(255, 255, 255, 0.12);
   min-height: 100vh;
   padding-top: 28px;
+  padding-bottom: 28px;
   box-shadow: 4px 0 14px rgba(0, 0, 0, 0.15);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  width: 25%;
   height: 100vh;
   overflow-y: auto;
+  z-index: 100;
+}
+
+/* Scrollbar styling untuk sidebar */
+.mahasiswa-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mahasiswa-sidebar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.mahasiswa-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(90, 46, 166, 0.5);
+  border-radius: 10px;
+}
+
+.mahasiswa-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(90, 46, 166, 0.7);
 }
 
 .sidebar-title {
@@ -467,7 +458,6 @@ nav.navbar {
   transform: translateX(4px);
 }
 
-/* Active nav */
 .sidebar-link.active {
   background: #5A2EA6;
   color: white !important;
@@ -476,31 +466,69 @@ nav.navbar {
 }
 
 /*
-   MAIN CONTENT
-    */
+   ========================================
+   MAIN CONTENT AREA
+   ========================================
+*/
 
 .mahasiswa-content {
   padding: 35px;
   color: #D8C7F5;
   flex: 1;
+  margin-left: 25%;
+  width: 60%;
+  max-width: 100%;
 }
 
-/* Dashboard Title */
+@media (min-width: 769px) and (max-width: 992px) {
+  .mahasiswa-sidebar {
+    width: 280px;
+  }
+
+  .mahasiswa-content {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .mahasiswa-sidebar {
+    width: 20%;
+  }
+
+  .mahasiswa-content {
+    margin-left: 20%;
+    width: 80%;
+  }
+}
+
+/*
+   ========================================
+   DASHBOARD COMPONENTS
+   ========================================
+*/
+
 .dashboard-title {
   color: white;
   font-weight: 800;
   font-size: 32px;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
-/* Dashboard Cards */
+.dashboard-title h2 {
+  color: white;
+  font-weight: 800;
+  font-size: 32px;
+  margin-bottom: 0;
+}
+
 .dashboard-card {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  font-size: 18px;
   padding: 20px;
   transition: all 0.3s ease;
+  color: white;
 }
 
 .dashboard-card:hover {
@@ -508,21 +536,12 @@ nav.navbar {
   box-shadow: 0 8px 24px rgba(90, 46, 166, 0.3);
 }
 
-.dashboard-card-title {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  font-size: 18px;
-  padding: 20px;
-  transition: all 0.3s ease;
-}
-
 .dashboard-card h3 {
   color: white;
   font-weight: 600;
   font-size: 28px;
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .dashboard-card h5 {
@@ -533,17 +552,31 @@ nav.navbar {
   margin-bottom: 10px;
 }
 
-/*
-   BUTTONS
-    */
+.dashboard-card a {
+  color: white;
+  text-decoration: none;
+}
 
-/* Primary Button */
+.dashboard-card-title {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+/*
+   ========================================
+   BUTTON STYLES
+   ========================================
+*/
+
 .btn-primary {
     background: linear-gradient(135deg, #4c0c84, #681b89);
     border: none;
     color: #f4f2eb;
     font-weight: 400;
-    padding: 5px 12px;
+    padding: 8px 16px;
     border-radius: 6px;
     transition: 0.2s ease;
     box-shadow: 0 3px 10px rgba(0,0,0,0.2);
@@ -552,9 +585,9 @@ nav.navbar {
 .btn-primary:hover {
     transform: translateY(-3px);
     background: linear-gradient(135deg, #5f09ab, #8f04ca);
+    color: #f4f2eb;
 }
 
-/* Submit Task Button */
 .btn-submit-task {
     background: linear-gradient(135deg, #d2254d, #a31f16);
     border: none;
@@ -573,16 +606,16 @@ nav.navbar {
     box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
 }
 
-/* Bookmark Button */
 .btn-bookmark {
     background: linear-gradient(135deg, #a45de3, #c083da);
     border: none;
     color: #f4f2eb;
-    font-weight: 400;
-    padding: 2px 8px;
+    font-weight: 600;
+    padding: 4px 10px;
     border-radius: 6px;
     transition: 0.2s ease;
     box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    font-size: 18px;
 }
 
 .btn-bookmark:hover {
@@ -590,7 +623,6 @@ nav.navbar {
     background: linear-gradient(135deg, #ba92dc, #8f04ca);
 }
 
-/* Material Icon Button */
 .material-icon-btn {
     width: 38px;
     height: 38px;
@@ -616,9 +648,46 @@ nav.navbar {
     height: 20px;
 }
 
+.btn-create-post {
+    background: linear-gradient(135deg, #5A2EA6, #7B3FD7);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(90, 46, 166, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-create-post:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(90, 46, 166, 0.5);
+    background: linear-gradient(135deg, #6B35BE, #8C4FE7);
+}
+
+.btn-delete {
+    background: rgba(220, 53, 69, 0.15);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    color: #ff6b7a;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: 0.25s;
+}
+
+.btn-delete:hover {
+    background: rgba(220, 53, 69, 0.25);
+    transform: translateY(-2px);
+}
+
 /*
+   ========================================
    TABLE STYLES
-    */
+   ========================================
+*/
 
 .table-purple {
     background-color: #2d1b52;
@@ -663,22 +732,21 @@ nav.navbar {
     border-radius: 12px;
 }
 
-/* ============================================
-   FORUM STYLES - PROFESSIONAL DESIGN
-   ============================================ */
+/*
+   ========================================
+   FORUM STYLES
+   ========================================
+*/
 
-/* Forum Container */
 .forum-container {
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 30px 20px;
+    padding: 0 20px;
 }
 
-/* Forum Header */
 .forum-header {
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    --webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 30px;
@@ -698,32 +766,9 @@ nav.navbar {
     margin-bottom: 0;
 }
 
-/* Create Post Button */
-.btn-create-post {
-    background: linear-gradient(135deg, #5A2EA6, #7B3FD7);
-    border: none;
-    color: white;
-    font-weight: 600;
-    padding: 12px 30px;
-    border-radius: 10px;
-    transition: 0.3s;
-    box-shadow: 0 4px 15px rgba(90, 46, 166, 0.3);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.btn-create-post:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(90, 46, 166, 0.5);
-    background: linear-gradient(135deg, #6B35BE, #8C4FE7);
-}
-
-/* Thread Card */
 .thread-card {
     background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    --webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 14px;
     padding: 24px;
@@ -755,7 +800,6 @@ nav.navbar {
     opacity: 1;
 }
 
-/* Thread Header */
 .thread-card-header {
     display: flex;
     justify-content: space-between;
@@ -771,12 +815,12 @@ nav.navbar {
     line-height: 1.4;
 }
 
-/* Thread Meta */
 .thread-meta {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 12px;
+    flex-wrap: wrap;
 }
 
 .thread-author {
@@ -805,7 +849,6 @@ nav.navbar {
     color: rgba(255, 255, 255, 0.3);
 }
 
-/* Thread Content Preview */
 .thread-content-preview {
     color: #E8E0F7;
     line-height: 1.6;
@@ -813,7 +856,6 @@ nav.navbar {
     font-size: 15px;
 }
 
-/* Thread Actions */
 .thread-actions {
     display: flex;
     gap: 10px;
@@ -838,6 +880,8 @@ nav.navbar {
     background: rgba(255, 255, 255, 0.12);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: white;
+    text-decoration: none;
 }
 
 .thread-action-btn.liked {
@@ -858,7 +902,6 @@ nav.navbar {
     color: #0dcaf0;
 }
 
-/* Reply Count Badge */
 .reply-count {
     background: rgba(90, 46, 166, 0.2);
     color: #BFA6FF;
@@ -868,15 +911,32 @@ nav.navbar {
     font-weight: 600;
 }
 
-/* ============================================
-   FORUM DETAIL PAGE
-   ============================================ */
+.forum-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #D8C7F5;
+}
 
-/* Thread Detail Card */
+.forum-empty i {
+    font-size: 64px;
+    opacity: 0.3;
+    margin-bottom: 20px;
+}
+
+.forum-empty p {
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+/*
+   ========================================
+   FORUM DETAIL PAGE
+   ========================================
+*/
+
 .thread-detail-card {
     background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    --webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 14px;
     padding: 30px;
@@ -891,7 +951,8 @@ nav.navbar {
     line-height: 1.4;
 }
 
-.thread-detail-content {
+.thread-detail-content,
+.thread-content {
     color: #E8E0F7;
     line-height: 1.8;
     font-size: 16px;
@@ -902,30 +963,16 @@ nav.navbar {
     border-left: 4px solid #5A2EA6;
 }
 
-/* Reply Section */
-.reply-section {
-    margin-top: 40px;
-}
-
-.reply-section h4 {
+/* Comment Section */
+.comment-section h4 {
     color: white;
     font-weight: 700;
-    margin-bottom: 20px;
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-/* Reply Form */
-.reply-form {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-    padding: 24px;
-    margin-bottom: 30px;
-}
-
-.reply-form textarea {
+.comment-form textarea {
     background: rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: white;
@@ -933,6 +980,102 @@ nav.navbar {
     border-radius: 10px;
     transition: 0.3s;
     resize: vertical;
+    width: 100%;
+}
+
+.comment-form textarea:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: #5A2EA6;
+    box-shadow: 0 0 0 3px rgba(90, 46, 166, 0.2);
+    outline: none;
+    color: white;
+}
+
+.comment-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Comment Card */
+.comment-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.comment-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.comment-avatar,
+.reply-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(191, 166, 255, 0.3);
+}
+
+.reply-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.comment-header strong,
+.reply-header strong {
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.comment-header small,
+.reply-header small {
+    color: #D8C7F5;
+    opacity: 0.7;
+    font-size: 13px;
+}
+
+.comment-body {
+    color: #E8E0F7;
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 12px;
+    padding: 12px 0;
+}
+
+.comment-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Reply Form */
+.reply-form {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.reply-form textarea {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+    resize: vertical;
+    width: 100%;
 }
 
 .reply-form textarea:focus {
@@ -940,96 +1083,69 @@ nav.navbar {
     border-color: #5A2EA6;
     box-shadow: 0 0 0 3px rgba(90, 46, 166, 0.2);
     outline: none;
+    color: white;
 }
 
 .reply-form textarea::placeholder {
     color: rgba(255, 255, 255, 0.5);
 }
 
-/* Reply Card */
+/* Replies Container */
+.replies-container {
+    margin-top: 20px;
+    padding-left: 20px;
+    border-left: 3px solid rgba(90, 46, 166, 0.3);
+}
+
 .reply-card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
     transition: 0.3s;
 }
 
 .reply-card:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.15);
 }
 
-.reply-card-header {
+.reply-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
-}
-
-.reply-author {
-    display: flex;
-    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
-.reply-author img {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 2px solid rgba(191, 166, 255, 0.3);
-}
-
-.reply-author strong {
-    color: white;
-    font-weight: 600;
-}
-
-.reply-time {
-    color: #D8C7F5;
-    opacity: 0.7;
-    font-size: 13px;
-}
-
-.reply-content {
+.reply-body {
     color: #E8E0F7;
     line-height: 1.7;
-    font-size: 15px;
+    font-size: 14px;
+    padding: 8px 0;
 }
 
-/* Delete Button */
-.btn-delete {
-    background: rgba(220, 53, 69, 0.15);
-    border: 1px solid rgba(220, 53, 69, 0.3);
-    color: #ff6b7a;
-    font-size: 13px;
-    padding: 6px 12px;
-    border-radius: 6px;
-    transition: 0.25s;
-}
-
-.btn-delete:hover {
-    background: rgba(220, 53, 69, 0.25);
-    transform: translateY(-2px);
-}
-
-/* ============================================
+/*
+   ========================================
    CREATE POST PAGE
-   ============================================ */
+   ========================================
+*/
 
 .create-post-container {
     max-width: 900px;
     margin: 0 auto;
+    padding: 0 20px;
 }
 
 .create-post-card {
     background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    --webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 14px;
     padding: 30px;
+    color: white;
 }
 
 .create-post-card h2 {
@@ -1062,6 +1178,7 @@ nav.navbar {
     border-color: #5A2EA6;
     box-shadow: 0 0 0 3px rgba(90, 46, 166, 0.2);
     outline: none;
+    color: white;
 }
 
 .create-post-card input::placeholder,
@@ -1069,58 +1186,114 @@ nav.navbar {
     color: rgba(255, 255, 255, 0.5);
 }
 
-/* Empty State */
-.forum-empty {
-    text-align: center;
-    padding: 60px 20px;
-    color: #D8C7F5;
+/*
+   ========================================
+   BOOKMARK STYLES
+   ========================================
+*/
+
+.bookmark-container {
+    padding: 20px;
 }
 
-.forum-empty i {
-    font-size: 64px;
-    opacity: 0.3;
-    margin-bottom: 20px;
+.bookmark-title {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 25px;
 }
 
-.forum-empty p {
+.bookmark-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.bookmark-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(90, 46, 166, 0.3);
+}
+
+.bookmark-content {
+    flex: 1;
+}
+
+.bookmark-badge {
+    background: rgba(90, 46, 166, 0.3);
+    color: #BFA6FF;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.bookmark-title-text {
+    margin-bottom: 8px;
+}
+
+.bookmark-title-text a {
+    color: white;
+    font-weight: 600;
     font-size: 18px;
-    opacity: 0.8;
+    text-decoration: none;
+    transition: 0.2s;
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
+.bookmark-title-text a:hover {
+    color: #BFA6FF;
+}
 
-@media (max-width: 768px) {
-    .forum-header h2 {
-        font-size: 24px;
-    }
+.bookmark-time {
+    color: #D8C7F5;
+    opacity: 0.7;
+    font-size: 13px;
+}
 
-    .thread-card h5 {
-        font-size: 18px;
-    }
+.bookmark-action {
+    margin-left: 15px;
+}
 
-    .thread-actions {
-        flex-direction: column;
-    }
+.bookmark-btn {
+    background: linear-gradient(135deg, #a45de3, #c083da);
+    border: none;
+    color: #f4f2eb;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.2s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    font-size: 18px;
+    cursor: pointer;
+}
 
-    .thread-action-btn {
-        width: 100%;
-        justify-content: center;
-    }
+.bookmark-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #ba92dc, #8f04ca);
+}
 
-    .thread-detail-card h2 {
-        font-size: 22px;
-    }
-
-    .create-post-card {
-        padding: 20px;
-    }
+.bookmark-empty {
+    background: rgba(13, 202, 240, 0.1);
+    border: 1px solid rgba(13, 202, 240, 0.3);
+    color: #0dcaf0;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 16px;
 }
 
 /*
+   ========================================
    UTILITY CLASSES
-    */
+   ========================================
+*/
 
 .bg-primary {
     background-color: #6a42aa !important;
@@ -1142,37 +1315,92 @@ nav.navbar {
     color: #2d1b52;
 }
 
-/*
-   BOOKMARK HEADER
-    */
-
-.bookmark-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.text-shadow-black {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 /*
-   MOBILE PANEL (Navbar Mobile)
-    */
+   ========================================
+   MOBILE PANEL (NAVBAR MOBILE)
+   ========================================
+*/
 
 .mobile-panel {
   display: none !important;
 }
 
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/*
+   ========================================
+   RESPONSIVE - TABLET (992px and below)
+   ========================================
+*/
+
+@media (max-width: 992px) {
+  .hero {
+    padding: 60px 0;
+  }
+
+  .hero .container {
+    text-align: center;
+  }
+
+  .hero .container .row {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .hero .container img {
+    max-width: 75%;
+  }
+
+  .hero h2 {
+    font-size: 42px;
+  }
+
+  .fitur-title {
+    font-size: 40px !important;
+  }
+
+  .navbar-brand h1 {
+    margin-right: 200px;
+  }
+}
+
+/*
+   ========================================
+   RESPONSIVE - MOBILE (768px and below)
+   ========================================
+*/
+
 @media (max-width: 768px) {
-  /* Show burger icon */
+  /* Mobile Panel */
   .nav-toggle {
     display: flex;
   }
 
-  /* Hide desktop menu */
   header nav .nav-menu,
   header nav .btn-login {
     display: none !important;
   }
 
-  /* Mobile panel */
   .mobile-panel {
     display: flex !important;
     position: absolute;
@@ -1180,8 +1408,7 @@ nav.navbar {
     right: 20px;
     width: 230px;
     background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    --webkit-backdrop-filter: blur(12px);
     border-radius: 14px;
     padding: 18px 0;
     flex-direction: column;
@@ -1224,57 +1451,21 @@ nav.navbar {
     background: #44227e;
   }
 
-  /* Burger transform */
-  .nav-toggle.active span:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
+  /* Navbar */
+  .navbar-brand h1 {
+    font-size: 22px;
+    margin-right: 0;
   }
 
-  .nav-toggle.active span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .nav-toggle.active span:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
-  }
-}
-
-/*
-   RESPONSIVE DESIGN - MEDIA QUERIES*/
-
-/* 992px and below (Tablet) */
-
-@media (max-width: 992px) {
-  .hero {
-    padding: 60px 0;
-  }
-
-  .hero .container {
-    text-align: center;
-  }
-
-  .hero .container .row {
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  .hero .container img {
-    max-width: 75%;
-  }
-
-  .fitur-title {
-    font-size: 40px !important;
-  }
-}
-
-/* 768px and below (Mobile) */
-
-@media (max-width: 768px) {
-  /* Navbar adjustments */
   header nav .container .nav-menu {
     margin-left: 0 !important;
   }
 
   /* Hero section */
+  .hero {
+    min-height: auto;
+  }
+
   .hero h2 {
     font-size: 35px !important;
   }
@@ -1283,7 +1474,15 @@ nav.navbar {
     font-size: 18px !important;
   }
 
+  .hero .container .btn-hero {
+    padding: 10px 30px;
+  }
+
   /* Fitur section */
+  .fitur {
+    padding: 60px 0;
+  }
+
   .fitur-grid {
     grid-template-columns: 1fr !important;
     gap: 22px !important;
@@ -1299,46 +1498,115 @@ nav.navbar {
   }
 
   .mahasiswa-sidebar {
-    width: 100% !important;
-    height: auto !important;
-    position: relative !important;
+    width: 280px !important;
+    height: 100vh !important;
+    position: fixed !important;
+    top: 0;
+    left: -280px;
+    z-index: 1000;
     box-shadow: none !important;
     border-right: none !important;
+    padding-top: 80px;
     padding-bottom: 20px;
+    transition: left 0.3s ease;
+  }
+
+  .mahasiswa-sidebar.active {
+    left: 0;
+    box-shadow: 4px 0 14px rgba(0, 0, 0, 0.15) !important;
   }
 
   .mahasiswa-content {
     padding: 20px !important;
+    margin-left: 0 !important;
+  }
+
+  .dashboard-title {
+    font-size: 26px;
+  }
+
+  .dashboard-title h2 {
+    font-size: 26px;
   }
 
   /* Table wrapper */
   .table-wrapper {
     overflow-x: auto;
+    padding: 15px;
   }
 
   .table-purple td,
   .table-purple th {
     white-space: nowrap !important;
+    font-size: 13px;
   }
 
-  /* Dashboard cards */
-  .dashboard-card {
-    grid-template-columns: 1fr !important;
+  /* Forum */
+  .forum-container {
+    margin-left: 0;
+    padding: 0 15px;
+  }
+
+  .forum-header {
+    padding: 20px;
+  }
+
+  .forum-header h2 {
+    font-size: 24px;
+  }
+
+  .thread-card {
+    padding: 18px;
+  }
+
+  .thread-card h5 {
+    font-size: 18px;
+  }
+
+  .thread-actions {
+    flex-direction: column;
+  }
+
+  .thread-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .thread-detail-card {
+    padding: 20px;
+  }
+
+  .thread-detail-card h2 {
+    font-size: 22px;
+  }
+
+  .create-post-card {
+    padding: 20px;
+  }
+
+  .create-post-container {
+    padding: 0 15px;
+  }
+
+  /* Login & Register */
+  .login-container,
+  .register-container {
+    margin: 80px auto 40px;
+    padding: 25px;
   }
 }
 
 /*
-   480px and below (Small Mobile)
- */
+   ========================================
+   RESPONSIVE - SMALL MOBILE (480px and below)
+   ========================================
+*/
 
 @media (max-width: 480px) {
-  /* Navbar brand */
   .navbar-brand h1 {
-    font-size: 24px !important;
-    margin-right: 0 !important;
+    font-size: 20px !important;
   }
 
-  /* Hero section */
   .hero h2 {
     font-size: 30px !important;
   }
@@ -1348,22 +1616,50 @@ nav.navbar {
   }
 
   .btn-hero {
-    padding: 10px 30px;
+    padding: 10px 25px;
     font-size: 14px;
   }
 
-  /* Fitur section */
   .fitur-title {
-    font-size: 30px !important;
+    font-size: 28px !important;
   }
 
-  /* Bookmark header */
-  .bookmark-header strong {
-    font-size: 14px !important;
+  .fitur-subtitle {
+    font-size: 16px;
   }
 
-  .btn-bookmark {
-    padding: 2px 6px !important;
-    font-size: 16px !important;
+  .dashboard-title {
+    font-size: 22px;
+  }
+
+  .dashboard-title h2 {
+    font-size: 22px;
+  }
+
+  .dashboard-card h3 {
+    font-size: 24px;
+  }
+
+  .dashboard-card h5 {
+    font-size: 18px;
+  }
+
+  .bookmark-title {
+    font-size: 24px;
+  }
+
+  .bookmark-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .bookmark-action {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .bookmark-btn {
+    width: 100%;
   }
 }

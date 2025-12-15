@@ -5,6 +5,7 @@ namespace App\Filament\Dosen\Resources\Forums;
 use App\Filament\Dosen\Resources\Forums\Pages\CreateForum;
 use App\Filament\Dosen\Resources\Forums\Pages\EditForum;
 use App\Filament\Dosen\Resources\Forums\Pages\ListForums;
+use App\Filament\Dosen\Resources\Forums\RelationManagers\CommentsRelationManager;
 use App\Filament\Dosen\Resources\Forums\Schemas\ForumForm;
 use App\Filament\Dosen\Resources\Forums\Tables\ForumsTable;
 use App\Models\Forum;
@@ -33,7 +34,7 @@ class ForumResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            CommentsRelationManager::class,
         ];
     }
 

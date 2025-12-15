@@ -19,7 +19,7 @@ protected $casts = [
   ];
 
 public function course() {
-    return $this->belongsTo(Course::class, 'dosen_id');
+    return $this->belongsTo(Course::class, 'course_id');
 }
 
 public function dosen() {

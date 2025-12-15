@@ -12,40 +12,34 @@ use Livewire\Attributes\Layout;
 class Assignments extends Component
 {
     public $bookmarked = [];
-    public $sortDeadline = 'asc';
+    public $filterDate;
 
-    public function render()
-    {
+    public function updatedFilterDate($value) {
+        if (empty($value)) {
+            $this->filterDate = null;
+            return;
+        }
+
+        // Format menjadi Y-m-d
+        $this->filterDate = \Carbon\Carbon::parse($value)->format('Y-m-d');
+    }
+
+    public function render() {
         $mahasiswa = Auth::user()->mahasiswa;
 
-        $assignments = Assignment::whereIn('course_id', $mahasiswa->courses->pluck('id'))
-        ->orderBy('deadline', $this->sortDeadline)
-        ->get();
+        $query = Assignment::whereIn('course_id', $mahasiswa->courses->pluck('id'));
 
-        if ($this->sortDeadline === 'today') {
-            $assignments = $assignments->whereBetween('deadline', [now()->startOfDay(), now()->endOfDay()]);
+        // FILTER TANGGAL
+        if (!empty($this->filterDate)) {
+            $query->whereDate('deadline', $this->filterDate);
         }
 
-        if ($this->sortDeadline === 'week') {
-            $assignments = $assignments->whereBetween('deadline', [now()->startOfWeek(), now()->endOfWeek()]);
-        }
-
-        if ($this->sortDeadline === 'month') {
-            $assignments = $assignments->whereBetween('deadline', [now()->startOfMonth(), now()->endOfMonth()]);
-        }
-
-
-        $assignments = Assignment::whereIn('course_id', $mahasiswa->courses->pluck('id'))
-            ->orderBy('deadline', 'asc')
-            ->get();
-
-        $submissions = Submission::where('mahasiswa_id', Auth::user()->mahasiswa->id)
-            ->get()
-            ->keyBy('assignment_id');
+        $assignments = $query->orderBy('deadline', 'asc')->get();
 
         return view('livewire.mahasiswa.assignments', [
             'assignments' => $assignments,
-            'submissions' => $submissions,
+            'submissions' => Submission::where('mahasiswa_id', $mahasiswa->id)
+                ->get()->keyBy('assignment_id'),
         ]);
     }
 
@@ -54,13 +48,11 @@ class Assignments extends Component
         $userId = Auth::id();
         $type = \App\Models\Assignment::class;
 
-        // Ambil semua bookmark user untuk assignment
         $bookmarks = Bookmark::where('user_id', $userId)
             ->where('bookmarkable_type', $type)
             ->pluck('bookmarkable_id')
             ->toArray();
 
-        // Masukkan ke array
         foreach ($bookmarks as $assignmentId) {
             $this->bookmarked[$assignmentId] = true;
         }

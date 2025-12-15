@@ -2,8 +2,10 @@
 
 namespace App\Filament\Dosen\Resources\CourseStudents\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Facades\Auth;
 
 class CourseStudentForm
 {
@@ -11,12 +13,26 @@ class CourseStudentForm
     {
         return $schema
             ->components([
-                TextInput::make('course_id')
+                Select::make('course_id')
+                    ->label('Mata Kuliah')
                     ->required()
-                    ->numeric(),
-                TextInput::make('mahasiswa_id')
+                    ->relationship(
+                        name: 'course',
+                        titleAttribute: 'name',
+                        modifyQueryUsing: fn ($query) =>
+                            $query->where('dosen_id', Auth::user()->dosen->id)
+                    ),
+                Select::make('mahasiswa_id')
+                    ->label('Nama Mahasiswa')
                     ->required()
-                    ->numeric(),
+                    ->options(
+                        \App\Models\Mahasiswa::query()
+                            ->whereHas('user', fn ($q) => $q->where('role', 'mahasiswa'))
+                            ->with('user')
+                            ->get()
+                            ->pluck('user.name', 'id')
+                    )
+                    ->searchable()
             ]);
     }
 }
